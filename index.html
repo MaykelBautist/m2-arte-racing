@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/images/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M2 Arte Racing — Cuadros, Ropa y Stickers en Vinilo</title>
+    <meta
+      name="description"
+      content="Cuadros de autor, polos paddock y stickers en vinilo personalizados para apasionados del automovilismo."
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body class="flex min-h-screen flex-col">
+    <!-- ============ HEADER ============ -->
+    <header
+      class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface"
+    >
+      <div
+        class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 lg:px-page-margin"
+      >
+        <a href="#inicio" class="flex items-center gap-3">
+           <img
+              src="/images/logo.png"
+              alt="Logo de M2 Arte Racing"
+              class="h-10 w-auto object-contain"
+            />
+          <div class="flex flex-col">
+            <!-- <span
+              class="font-headline text-headline-md leading-none text-light-on-surface"
+              >M2 Arte Racing</span
+            > -->
+            <!-- <span
+              class="hidden font-mono text-label-sm text-light-on-surface-variant sm:block"
+              >GALERÍA · INDUMENTARIA · VINILO</span
+            > -->
+          </div>
+        </a>
+
+        <nav
+          aria-label="Navegación principal"
+          class="hidden items-center gap-8 md:flex"
+        >
+          <a href="#colecciones" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Colecciones</a>
+          <a href="#catalogo" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Catálogo</a>
+          <a href="#personalizar" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Personalizar</a>
+          <a href="#colaboradores" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Colaboradores</a>
+          <a href="#sobre-nosotros" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Sobre nosotros</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button
+            id="open-cart-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-5 py-2.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline">Carrito</span>
+            <span
+              id="cart-count"
+              class="rounded-full bg-light-surface-container-lowest px-2 py-0.5 font-mono text-label-sm tabular-nums text-light-on-surface"
+              >0</span
+            >
+          </button>
+
+          <button
+            id="menu-btn"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface md:hidden"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú móvil -->
+      <nav
+        id="mobile-menu"
+        aria-label="Navegación móvil"
+        class="hidden border-t border-light-outline-variant bg-light-surface md:hidden"
+      >
+        <div class="mx-auto flex max-w-7xl flex-col px-6 py-2">
+          <a href="#colecciones" class="py-3 font-label text-label-lg text-light-on-surface">Colecciones</a>
+          <a href="#catalogo" class="py-3 font-label text-label-lg text-light-on-surface">Catálogo</a>
+          <a href="#personalizar" class="py-3 font-label text-label-lg text-light-on-surface">Personalizar</a>
+          <a href="#colaboradores" class="py-3 font-label text-label-lg text-light-on-surface">Colaboradores</a>
+          <a href="#sobre-nosotros" class="py-3 font-label text-label-lg text-light-on-surface">Sobre nosotros</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ============ CONTENIDO ============ -->
+    <main class="flex-1">
+      <!-- HERO -->
+      <section
+        id="inicio"
+        class="mx-auto max-w-7xl px-6 py-section lg:px-page-margin lg:py-section-lg"
+      >
+        <div class="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
+          <!-- Columna izquierda -->
+          <div class="flex flex-col gap-gutter-lg lg:col-span-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <span
+                class="inline-flex items-center gap-2 rounded-full bg-light-secondary-container px-4 py-1.5 font-mono text-label-sm text-light-on-secondary-container"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+                ATELIER MOTORSPORT
+              </span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant"
+                >CUADROS · POLOS · VINILO</span
+              >
+            </div>
+
+            <h1
+              class="text-balance font-display text-display-lg-mobile text-light-on-surface lg:text-display-lg"
+            >
+              Arte de circuito, ropa paddock y vinilo a medida.
+            </h1>
+
+            <p
+              class="max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant"
+            >
+              Piezas curadas para quienes viven el automovilismo dentro y fuera
+              de la pista. Cuadros enmarcados de galería, polos de algodón
+              pesado y stickers en vinilo listos para personalizar tu máquina.
+            </p>
+
+            <!-- Índice de categorías -->
+            <div
+              class="grid grid-cols-1 gap-3 border-y border-light-outline-variant py-2 sm:grid-cols-3"
+            >
+              <a href="#catalogo" data-filter-jump="cuadros" class="group flex flex-col gap-1 py-2">
+                <span class="font-mono text-label-sm text-light-primary">01 / GALERÍA</span>
+                <span class="font-title text-title-md text-light-on-surface transition-colors group-hover:text-light-primary">Cuadros de autor</span>
+              </a>
+              <a href="#catalogo" data-filter-jump="ropa" class="group flex flex-col gap-1 py-2">
+                <span class="font-mono text-label-sm text-light-primary">02 / INDUMENTARIA</span>
+                <span class="font-title text-title-md text-light-on-surface transition-colors group-hover:text-light-primary">Polos y ropa</span>
+              </a>
+              <a href="#catalogo" data-filter-jump="stickers" class="group flex flex-col gap-1 py-2">
+                <span class="font-mono text-label-sm text-light-primary">03 / CORTE PLOTTER</span>
+                <span class="font-title text-title-md text-light-on-surface transition-colors group-hover:text-light-primary">Stickers en vinilo</span>
+              </a>
+            </div>
+
+            <!-- Botones -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#catalogo"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-7 py-3.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              >
+                Explorar catálogo
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a
+                href="#personalizar"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-7 py-3.5 font-label text-label-lg text-light-on-surface transition-colors hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              >
+                Personalizar diseño
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna derecha: imagen -->
+          <div class="lg:col-span-6">
+            <div
+              class="flex flex-col gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-4"
+            >
+              <div class="aspect-4/3 overflow-hidden rounded-lg bg-light-surface-container-low">                <img
+                  src="/images/hero.png"
+                  alt="Cuadro enmarcado de Porsche clásico, polo racing de algodón y stickers en vinilo de M2 Arte Racing"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="flex items-center justify-between gap-4 px-2 py-1">
+                <span class="font-mono text-label-sm text-light-on-surface-variant">EDICIÓN PADDOCK · COLECCIÓN 2027</span>
+                <span class="font-mono text-label-sm text-light-primary">ENVÍOS A TODA LA ISLA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- COLECCIONES -->
+      <section
+        id="colecciones"
+        class="border-y border-light-outline-variant bg-light-surface-container-low py-section"
+      >
+        <div class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-6 lg:px-page-margin">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-label-sm text-light-primary">TRES LÍNEAS DE TALLER</span>
+              <h2 class="font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
+                Diseñado para tu pared, tu ropa y tu carrocería
+              </h2>
+            </div>
+            <p class="max-w-md font-body text-body-md text-light-on-surface-variant">
+              Selecciona una categoría para filtrar piezas listas para envío o
+              solicitar tirajes personalizados.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
+            <!-- Cuadros -->
+            <a
+              href="#catalogo"
+              data-filter-jump="cuadros"
+              class="group flex h-full flex-col overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest transition-colors hover:border-light-primary"
+            >
+              <div class="relative grid aspect-4/3 place-items-center overflow-hidden bg-light-surface-container">
+                <span class="material-symbols-outlined text-headline-lg text-light-outline" aria-hidden="true">image</span>
+                <img
+                  src="/images/coleccion-cuadros.jpg"
+                  alt="Cuadros enmarcados de automovilismo en galería"
+                  onerror="this.remove()"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div class="flex flex-1 flex-col justify-between gap-3 p-6">
+                <div class="flex flex-col gap-2">
+                  <span class="font-mono text-label-sm text-light-primary">01 · ESTUCADO MATE 170G</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Cuadros de Autor</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Láminas enmarcadas en negro mate o blanco natural con vidrio antirreflejo.
+                  </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 pt-2 font-label text-label-lg text-light-primary">
+                  Ver cuadros
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- Ropa -->
+            <a
+              href="#catalogo"
+              data-filter-jump="ropa"
+              class="group flex h-full flex-col overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest transition-colors hover:border-light-primary"
+            >
+              <div class="relative grid aspect-4/3 place-items-center overflow-hidden bg-light-surface-container">
+                <span class="material-symbols-outlined text-headline-lg text-light-outline" aria-hidden="true">image</span>
+                <img
+                  src="/images/coleccion-ropa.jpg"
+                  alt="Polos de algodón pesado M2 Arte Racing"
+                  onerror="this.remove()"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div class="flex flex-1 flex-col justify-between gap-3 p-6">
+                <div class="flex flex-col gap-2">
+                  <span class="font-mono text-label-sm text-light-primary">02 · ALGODÓN 240GSM</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Polos y Ropa</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Cortes boxy y clásicos con bordados de alta densidad y serigrafía de pista.
+                  </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 pt-2 font-label text-label-lg text-light-primary">
+                  Ver indumentaria
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- Stickers -->
+            <a
+              href="#catalogo"
+              data-filter-jump="stickers"
+              class="group flex h-full flex-col overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest transition-colors hover:border-light-primary"
+            >
+              <div class="relative grid aspect-4/3 place-items-center overflow-hidden bg-light-surface-container">
+                <span class="material-symbols-outlined text-headline-lg text-light-outline" aria-hidden="true">image</span>
+                <img
+                  src="/images/coleccion-stickers.jpg"
+                  alt="Stickers en vinilo troquelados resistentes al agua"
+                  onerror="this.remove()"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div class="flex flex-1 flex-col justify-between gap-3 p-6">
+                <div class="flex flex-col gap-2">
+                  <span class="font-mono text-label-sm text-light-primary">03 · VINILO UV EXTERIOR</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Stickers y Vinilos</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Corte de precisión para cascos, lunas y carrocería, o packs personalizados para tu club.
+                  </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 pt-2 font-label text-label-lg text-light-primary">
+                  Ver stickers
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATÁLOGO (los chips y las tarjetas los dibuja catalog.js) -->
+      <section
+        id="catalogo"
+        class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-6 py-section lg:px-page-margin lg:py-section-lg"
+      >
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-light-primary">CATÁLOGO SELECTO</span>
+            <h2 class="font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
+              Piezas disponibles
+            </h2>
+          </div>
+          <div
+            id="catalog-filters"
+            role="group"
+            aria-label="Filtrar catálogo por categoría"
+            class="flex flex-wrap items-center gap-2"
+          ></div>
+        </div>
+
+        <div
+          id="product-grid"
+          class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3"
+        ></div>
+      </section>
+
+            <!-- PERSONALIZAR -->
+      <section
+        id="personalizar"
+        class="border-y border-light-outline-variant bg-light-surface-container-low py-section"
+      >
+        <div class="mx-auto max-w-7xl px-6 lg:px-page-margin">
+          <div
+            class="grid grid-cols-1 items-center gap-gutter-xl rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-8 lg:grid-cols-12 lg:p-12"
+          >
+            <div class="flex flex-col gap-4 lg:col-span-5">
+              <span
+                class="inline-flex w-fit items-center gap-2 rounded-full bg-light-secondary-container px-4 py-1.5 font-mono text-label-sm text-light-on-secondary-container"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">draw</span>
+                TALLER DE PERSONALIZACIÓN
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
+                ¿Tienes un diseño, dorsal o club en mente?
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Preparamos stickers en vinilo troquelado, polos estampados o
+                cuadros con tu propio auto o fotografía. Cuéntanos qué necesitas
+                y te enviamos una muestra digital antes de producir.
+              </p>
+            </div>
+
+            <form id="custom-order-form" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+              <div class="flex flex-col gap-1.5">
+                <label for="custom-type" class="font-label text-label-lg text-light-on-surface">Producto a personalizar</label>
+                <select id="custom-type" name="type"
+                  class="rounded-lg border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="Stickers en vinilo">Stickers en vinilo (corte o troquel)</option>
+                  <option value="Polos / Ropa">Polos o ropa para equipo</option>
+                  <option value="Cuadro personalizado">Cuadro enmarcado de tu auto</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="custom-qty" class="font-label text-label-lg text-light-on-surface">Cantidad o medida</label>
+                <input id="custom-qty" name="qty" type="text" required placeholder="Ej. 25 stickers de 10 cm"
+                  class="rounded-lg border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" />
+              </div>
+
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label for="custom-notes" class="font-label text-label-lg text-light-on-surface">Idea o detalles del diseño</label>
+                <textarea id="custom-notes" name="notes" rows="2"
+                  placeholder="Colores, acabado mate o brillo, nombre de tu escudería o modelo de auto..."
+                  class="rounded-lg border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2 sm:col-span-2">
+                <span id="custom-feedback" role="status" class="font-mono text-label-sm text-light-primary">
+                  Respuesta en menos de 24 h con boceto previo.
+                </span>
+                <button type="submit"
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  Solicitar cotización
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLABORADORES (las tarjetas las dibuja collaborators.js) -->
+      <section
+        id="colaboradores"
+        class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-6 py-section lg:px-page-margin lg:py-section-lg"
+      >
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-light-primary">ALIANZAS &amp; PADDOCK</span>
+            <h2 class="font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
+              Colaboradores
+            </h2>
+          </div>
+          <p class="max-w-md font-body text-body-md text-light-on-surface-variant">
+            Colaboradores que apoyan en cada trazo, idea y llevarlo a la realidad.
+          </p>
+        </div>
+        <div id="collaborators-grid"
+            class="flex flex-wrap justify-center gap-gutter-lg"></div>
+      </section>
+
+      <!-- SOBRE NOSOTROS -->
+      <section
+        id="sobre-nosotros"
+        class="border-t border-light-outline-variant bg-light-surface-container-low py-section lg:py-section-lg"
+      >
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-6 lg:grid-cols-12 lg:px-page-margin">
+          <div class="lg:col-span-6">
+            <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3">
+              <div class="relative grid aspect-video place-items-center overflow-hidden rounded-lg bg-light-surface-container">
+                <span class="material-symbols-outlined text-headline-lg text-light-outline" aria-hidden="true">image</span>
+                <img src="/images/taller.jpg"
+                  alt="Taller de diseño, enmarcado y corte de vinilo M2 Arte Racing"
+                  loading="lazy" onerror="this.remove()"
+                  class="absolute inset-0 h-full w-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-5 lg:col-span-6">
+            <span class="font-mono text-label-sm text-light-primary">SOBRE NOSOTROS</span>
+            <h2 class="text-balance font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
+              Nacidos entre circuitos, papel de algodón y vinilo de corte.
+            </h2>
+            <p class="text-pretty font-body text-body-lg text-light-on-surface-variant">
+              En <strong class="font-title text-light-on-surface">M2 Arte Racing</strong>
+              unimos la estética editorial con la cultura del motor. No hacemos
+              merchandising genérico: cuidamos el gramaje de cada polo, la
+              fidelidad cromática de cada cuadro y la resistencia de cada
+              sticker en vinilo.
+            </p>
+            <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
+              Trabajamos pieza por pieza desde nuestro taller junto a pilotos,
+              fotógrafos y clubes locales para que lleves el espíritu del
+              automovilismo a tu estudio, tu garage o tu carrocería.
+            </p>
+
+            <div class="grid grid-cols-3 gap-4 border-t border-light-outline-variant pt-4">
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md tabular-nums text-light-primary">170g</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant">ESTUCADO MATE</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md tabular-nums text-light-primary">200g</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant">ESTUCADO ARTE</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md tabular-nums text-light-primary">5 años</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant">VINILO UV</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-light-inverse-surface py-12 text-light-inverse-on-surface">
+      <div
+        class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 md:grid-cols-12 lg:px-page-margin"
+      >
+        <div class="flex flex-col gap-3 md:col-span-5">
+          <span class="font-headline text-headline-md">M2 Arte Racing</span>
+          <p class="max-w-sm font-body text-body-sm text-light-surface-container-highest">
+            Cuadros de autor, polos paddock y stickers en vinilo personalizados
+            para apasionados del automovilismo.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2 md:col-span-3">
+          <span class="font-mono text-label-sm text-accent">NAVEGACIÓN</span>
+          <a href="#colecciones" class="font-body text-body-sm hover:underline">Colecciones</a>
+          <a href="#catalogo" class="font-body text-body-sm hover:underline">Catálogo</a>
+          <a href="#personalizar" class="font-body text-body-sm hover:underline">Personalizar</a>
+          <a href="#colaboradores" class="font-body text-body-sm hover:underline">Colaboradores</a>
+        </div>
+
+        <div class="flex flex-col gap-2 md:col-span-4">
+          <span class="font-mono text-label-sm text-accent">PEDIDOS Y TALLER</span>
+          <span class="font-body text-body-sm">hola@m2arteracing.com</span>
+          <span class="font-body text-body-sm">Atención personalizada · Lunes a Sábado</span>
+          <span class="pt-2 font-mono text-label-sm text-light-surface-container-highest">© 2026 M2 ARTE RACING</span>
+        </div>
+      </div>
+    </footer>
+
+        <!-- PANEL DEL CARRITO -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div id="cart-backdrop" class="fixed inset-0 bg-light-on-surface/40"></div>
+
+      <aside class="fixed top-0 right-0 bottom-0 flex w-full max-w-md flex-col justify-between gap-6 border-l border-light-outline-variant bg-light-surface-container-lowest p-6">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-4">
+          <h2 id="cart-title" class="font-headline text-headline-md text-light-on-surface">Tu pedido</h2>
+          <button id="close-cart-btn" type="button" aria-label="Cerrar carrito"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="cart-items" class="flex flex-1 flex-col gap-3 overflow-y-auto"></div>
+
+        <div class="flex flex-col gap-4 border-t border-light-outline-variant pt-4">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface">Subtotal</span>
+            <span id="cart-subtotal" class="font-mono text-title-lg tabular-nums text-light-on-surface">$0.00</span>
+          </div>
+          <button id="checkout-btn" type="button"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-3.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container disabled:cursor-not-allowed disabled:opacity-50">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            Confirmar pedido
+          </button>
+        </div>
+      </aside>
+    </div>
+
+  </body>
+</html>
