@@ -4,5 +4,5 @@ export const config = {
   whatsapp: '34638281495',
 
   // Mensaje que aparece escrito al abrir el chat
-  whatsappMessage: 'Hola, vi MM Art y me gustaría pedir información sobre vuestras láminas, cuadros, vinilos o camisetas personalizadas.',
+  whatsappMessage: 'Hola, vi M2 Art y me gustaría pedir información sobre vuestras láminas, cuadros, vinilos o camisetas personalizadas.',
 }
