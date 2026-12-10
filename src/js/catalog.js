@@ -71,9 +71,9 @@ function productCard(product) {
       <div class="flex flex-col">
         <div class="relative grid aspect-3/4 place-items-center overflow-hidden bg-light-surface-container-low">
           <span class="material-symbols-outlined text-headline-lg text-light-outline" aria-hidden="true">image</span>
-          <img src="${product.image}" alt="${product.alt}" loading="lazy"
-               onerror="this.remove()"
-               class="absolute inset-0 h-full w-full object-cover" />
+          <img src="${product.image}" alt="${product.alt}" loading="lazy" decoding="async"
+             width="600" height="800" onerror="this.remove()"
+             class="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div class="flex flex-col gap-2 p-5">
           <div class="flex items-start justify-between gap-3">

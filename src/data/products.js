@@ -8,11 +8,62 @@ export const categories = [
 export const products = [
   // ===== CUADROS: con medidas =====
   {
+    id: 'cuadro-Toyota_GR',
+    category: 'cuadros',
+    name: 'Cuadro Toyota GR Yaris',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/gr.webp',
+    alt: 'Cuadro Toyota GR Yaris enmarcado',
+  },
+  {
+    id: 'cuadro-SUBARU_WRC',
+    category: 'cuadros',
+    name: 'Cuadro SUBARU Impreza WRC ',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/subaru.webp',
+    alt: 'Cuadro SUBARU Impreza WRC enmarcado',
+  },
+  {
+    id: 'cuadro-COBRA_AC',
+    category: 'cuadros',
+    name: 'Cuadro AC Cobra 427 ',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/cobra.webp',
+    alt: 'Cuadro AC Cobra 427 enmarcado',
+  },
+  {
     id: 'cuadro-porsche',
     category: 'cuadros',
     name: 'Cuadro Porsche 911 GT3',
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
-    description: 'Ilustración GT clásica en papel museográfico 310g.',
+    description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
       { label: '30x40', price: 19 },
