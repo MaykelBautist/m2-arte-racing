@@ -8,6 +8,58 @@ export const categories = [
 export const products = [
   // ===== CUADROS: con medidas =====
   {
+    id: 'cuadro-STRATOS',
+    category: 'cuadros',
+    name: 'Cuadro Lancia Stratos HF V6',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/LANCIA.webp',
+    alt: 'Cuadro Lancia Stratos V6 enmarcado',
+  },
+  {
+    id: 'cuadro-BMW_M3_E30',
+    category: 'cuadros',
+    name: 'Cuadro BMW M3 E30 ',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/BMW-E30.webp',
+    alt: 'Cuadro BMW M3 E30 enmarcado',
+  },
+  {
+    id: 'cuadro-GR86-CUP-TOYOTA',
+    category: 'cuadros',
+    name: 'Cuadro Toyota GR86 Cup ',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/GR86-CUP.webp',
+    alt: 'Cuadro Toyota GR86 Cup enmarcado',
+  },
+
+  {
     id: 'cuadro-Toyota_GR',
     category: 'cuadros',
     name: 'Cuadro Toyota GR Yaris',
@@ -58,10 +110,11 @@ export const products = [
     image: '/images/cobra.webp',
     alt: 'Cuadro AC Cobra 427 enmarcado',
   },
+
   {
-    id: 'cuadro-porsche',
+    id: 'cuadro-toyota-gr-yaris',
     category: 'cuadros',
-    name: 'Cuadro Porsche 911 GT3',
+    name: 'Cuadro Toyota GR Yaris WRC ',
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -72,15 +125,15 @@ export const products = [
       { label: '70x100', price: 45 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
-    image: '/images/PORSCHE-911.png',
-    alt: 'Cuadro Porsche 911 GT3 enmarcado',
+    image: '/images/YARIS-WRC.webp',
+    alt: 'Cuadro Toyota GR Yaris enmarcado',
   },
   {
-    id: 'cuadro-cupra',
+    id: 'cuadro-BMW-M4',
     category: 'cuadros',
-    name: 'SEAT Cupra 6L',
+    name: 'Cuadro BMW M4 ',
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
-    description: 'Fotografía editorial con paspartú libre de ácido.',
+    description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
       { label: '30x40', price: 19 },
@@ -88,10 +141,80 @@ export const products = [
       { label: '50x70', price: 30 },
       { label: '70x100', price: 45 },
     ],
-    defaultOption: '40x50',
-    image: '/images/seat-cupra-6l-amarillo.png',
-    alt: 'Cuadro Cupra 2003 enmarcado',
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/BMW-M4.webp',
+    alt: 'Cuadro BMW M4 enmarcado',
   },
+
+  {
+    id: 'cuadro-PORSCHE-911-GT3',
+    category: 'cuadros',
+    name: 'Cuadro Porsche 911 GT3 ',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/PORSCHE-911-GT3.webp',
+    alt: 'Cuadro Porsche 911 GT3 enmarcado',
+  },
+{
+    id: 'cuadro-MAZDA-787B',
+    category: 'cuadros',
+    name: 'Cuadro Mazda 787B ',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/MAZDA-787B.webp',
+    alt: 'Cuadro Mazda 787B enmarcado',
+  },
+  {
+    id: 'cuadro-PORSCHE-917K',
+    category: 'cuadros',
+    name: 'Cuadro Porsche 917K ',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/PORSCHE-917K.webp',
+    alt: 'Cuadro Porsche 917K enmarcado',
+  },
+  {
+    id: 'cuadro-porsche',
+    category: 'cuadros',
+    name: 'Cuadro Porsche 911 GT3',
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 15 },
+      { label: '40x50', price: 20 },
+      { label: '50x70', price: 25 },
+      { label: '70x100', price: 35 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/PORSCHE-911.png',
+    alt: 'Cuadro Porsche 911 GT3 enmarcado',
+  },
+  
   {
     id: 'cuadro-M3',
     category: 'cuadros',
@@ -100,10 +223,10 @@ export const products = [
     description: 'Fotografía editorial con paspartú libre de ácido.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 15 },
+      { label: '40x50', price: 20 },
+      { label: '50x70', price: 25 },
+      { label: '70x100', price: 35 },
     ],
     defaultOption: '40x50',
     image: '/images/BMW-M4.png',
@@ -118,31 +241,14 @@ export const products = [
     description: 'Fotografía editorial con paspartú libre de ácido.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 15 },
+      { label: '40x50', price: 20 },
+      { label: '50x70', price: 25 },
+      { label: '70x100', price: 35 },
     ],
     defaultOption: '40x50',
     image: '/images/Audi-R8.png',
     alt: 'Cuadro Audi A8 enmarcado',
-  },
-  {
-    id: 'cuadro-Mustang',
-    category: 'cuadros',
-    name: 'Mustang GR Ford',
-    tag: 'CUADRO · MARCO NEGRO - BLANCO',
-    description: 'Fotografía editorial con paspartú libre de ácido.',
-    optionLabel: 'Medida (cm)',
-    options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
-    ],
-    defaultOption: '40x50',
-    image: '/images/mustang-gt.png',
-    alt: 'Cuadro Mustang GT enmarcado',
   },
     
   // ===== A COTIZAR: lleva al formulario de personalizar =====
