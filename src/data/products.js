@@ -1,3 +1,4 @@
+// 1) Categorías (tal como las tienes; el orden de aquí es el de los chips)
 export const categories = [
   { id: 'todos', label: 'Todos' },
   { id: 'cuadros', label: 'Cuadros' },
@@ -5,20 +6,43 @@ export const categories = [
   { id: 'stickers', label: 'Stickers Vinilo' },
 ]
 
-// Subfiltros que aparecen al elegir una categoría (por ahora solo cuadros)
+// 2) Subfiltros: aparecen al elegir una categoría (por ahora solo cuadros)
 export const styleFilters = {
   cuadros: {
     label: 'Estilo de cuadro',
     all: 'Todos los cuadros',
     items: [
-      { id: 'caracteristicas', label: 'Tecnica' },
-      { id: 'clasico', label: 'Clasica' },
-      { id: 'circuito', label: 'Circuitos' },
+      { id: 'caracteristicas', label: 'Diseño Técnico' },
+      { id: 'clasico', label: 'Estilo Clásico' },
+      { id: 'circuito', label: 'Trazados Racing' },
     ],
   },
 }
 
-export const products = [
+// 3) Opción Lámina / Con marco, compartida por todos los cuadros.
+// "extra" se SUMA al precio de la medida: un número fijo o un precio por medida.
+// ¡Los extras son de ejemplo! Pon los tuyos.
+const LAMINA_O_MARCO = {
+  label: 'Opción',
+  default: 'Lámina',
+  choices: [
+    { label: 'Lámina', extra: 0 },
+    {
+      label: 'Con marco',
+      extra: {
+        '30x40': 14,
+        '40x50': 18,
+        '50x70': 17,
+        '70x100': 25,
+        A4: 6,
+        A3: 9,
+        default: 15, // para cualquier medida que no esté en la lista
+      },
+    },
+  ],
+}
+
+const baseProducts = [
   // ===== CUADROS: con medidas =====
   {
     id: 'cuadro-STRATOS',
@@ -29,10 +53,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/LANCIA.webp',
@@ -47,10 +71,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/BMW-E30.webp',
@@ -65,10 +89,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/GR86-CUP.webp',
@@ -84,10 +108,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/gr.webp',
@@ -102,10 +126,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/subaru.webp',
@@ -120,10 +144,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/cobra.webp',
@@ -139,10 +163,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/YARIS-WRC.webp',
@@ -157,10 +181,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/BMW-M4.webp',
@@ -176,10 +200,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/PORSCHE-911-GT3.webp',
@@ -194,10 +218,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/MAZDA-787B.webp',
@@ -212,10 +236,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/PORSCHE-917K.webp',
@@ -230,35 +254,17 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
-    ],
-    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
-    image: '/images/lancer-evo.webp',
-    alt: 'Cuadro Mitsubichi Evo IX enmarcado',
-  },
-  {
-    id: 'cuadro-Lancer-EVO-IX',
-    category: 'cuadros',
-    name: 'Cuadro Mitsubishi EVO IX',
-    style: 'caracteristicas', // ← nueva línea
-    tag: 'CUADRO · MARCO NEGRO - BLANCO',
-    description: 'Ilustración clásica en papel museográfico 170g.',
-    optionLabel: 'Medida (cm)',
-    options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/lancer-evo.webp',
     alt: 'Cuadro Mitsubichi Evo IX enmarcado',
   },
   
-    {
+  {
     id: 'cuadro-Nissan-gtr35',
     category: 'cuadros',
     name: 'Cuadro Nissan GT-R35 ',
@@ -267,10 +273,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/nissan-gtr.webp',
@@ -286,13 +292,13 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
-    image: '/images/shelby gt350.webp',
+    image: '/images/shelby-gt350.webp',
     alt: 'Cuadro Shelby GT350R enmarcado',
   },
 
@@ -305,13 +311,13 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+     { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
-    image: '/images/GTIMK2.webp',
+    image: '/images/gtimk2.webp',
     alt: 'Cuadro Golf GTI MK2 enmarcado',
   },
 
@@ -324,10 +330,10 @@ export const products = [
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-       { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
     image: '/images/f40-ferrari.webp',
@@ -335,40 +341,41 @@ export const products = [
   },
   
   {
-    id: 'cuadro-M3',
+    id: 'cuadro-subaru-wrc-clasico',
     category: 'cuadros',
-    name: 'BMW M3',
+    name: 'Subaru Impreza WRC',
     style: 'clasico', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Fotografía editorial con paspartú libre de ácido.',
     optionLabel: 'Medida (cm)',
     options: [
-       { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '40x50',
-    image: '/images/BMW-M4.png',
-    alt: 'Cuadro BMW M3 enmarcado',
+    image: '/images/subaru-clasico.webp',
+    alt: 'Cuadro Subaru Impreza WRC enmarcado',
   },
 
    {
-    id: 'cuadro-R8',
+    id: 'cuadro-Corvette-c1',
     category: 'cuadros',
+    name: 'Corvette C1',
     style: 'clasico', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Fotografía editorial con paspartú libre de ácido.',
     optionLabel: 'Medida (cm)',
     options: [
-       { label: '30x40', price: 19 },
-      { label: '40x50', price: 25 },
-      { label: '50x70', price: 30 },
-      { label: '70x100', price: 45 },
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
     ],
     defaultOption: '40x50',
-    image: '/images/Audi-R8.png',
-    alt: 'Cuadro Audi A8 enmarcado',
+    image: '/images/corvette-c1.webp',
+    alt: 'Cuadro Corvette C1 enmarcado',
   },
     
   // ===== A COTIZAR: lleva al formulario de personalizar =====
@@ -496,3 +503,11 @@ export const products = [
     alt: 'Stickers en vinilo personalizados a medida',
   },
 ]
+
+// 5) Todos los cuadros reciben la opción Lámina / Con marco automáticamente.
+// Para que un cuadro concreto NO la tenga, ponle dentro:  finish: null,
+export const products = baseProducts.map((p) =>
+  p.category === 'cuadros' && p.finish === undefined
+    ? { ...p, finish: LAMINA_O_MARCO }
+    : p,
+)

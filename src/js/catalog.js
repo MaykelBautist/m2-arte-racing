@@ -1,8 +1,9 @@
 import { categories, products, styleFilters } from '../data/products.js'
 import {
+  buildKey,
   findProduct,
   formatPrice,
-  getDefaultOption,
+  getDefaultSelection,
   getUnitPrice,
 } from './productUtils.js'
 
@@ -19,17 +20,17 @@ const styleChipClasses =
 const pickClasses =
   'inline-flex min-w-9 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1 font-mono text-label-sm text-light-on-surface transition-colors hover:border-light-on-surface aria-pressed:border-light-on-surface aria-pressed:bg-light-on-surface aria-pressed:text-light-inverse-on-surface'
 
-// id de estilo → texto ("clasico" → "Clásicos · Solo fotografía")
+// id de estilo → texto ("clasico" → "Clásicos · Solo foto")
 const styleLabels = Object.fromEntries(
   Object.values(styleFilters).flatMap((group) =>
     group.items.map((item) => [item.id, item.label]),
   ),
 )
 
-// 🔎 NUEVO · BÚSQUEDA ---------------------------------------------------
 // id de categoría → texto ("ropa" → "Polos y Ropa")
 const categoryLabels = Object.fromEntries(categories.map((c) => [c.id, c.label]))
 
+// ===== BÚSQUEDA =====
 // Quita tildes y mayúsculas: "Pórsche" y "porsche" son lo mismo
 const normalize = (text) =>
   String(text ?? '')
@@ -54,30 +55,50 @@ const matchesQuery = (product, query) =>
     .split(/\s+/)
     .filter(Boolean)
     .every((word) => searchText.get(product.id).includes(word))
-// -----------------------------------------------------------------------
 
-// Recuerda la opción elegida en cada producto: { 'polo-paddock': 'L' }
+// ===== OPCIONES ELEGIDAS EN CADA TARJETA =====
+// { 'cuadro-x': { size: '50x70', finish: 'Con marco' } }
 const selected = {}
-const optionOf = (product) => selected[product.id] ?? getDefaultOption(product)
+const selectionOf = (product) => selected[product.id] ?? getDefaultSelection(product)
+const keyOf = (product) => buildKey(product, selectionOf(product))
 
-function optionPicker(product) {
-  if (!product.options) return ''
-  const current = optionOf(product)
-
-  const pills = product.options
+function pickerRow(label, group, labels, current) {
+  const pills = labels
     .map(
-      (o) => `
-      <button type="button" data-pick="${o.label}" aria-pressed="${o.label === current}" class="${pickClasses}">
-        ${o.label}
+      (l) => `
+      <button type="button" data-pick="${l}" data-group="${group}" aria-pressed="${l === current}" class="${pickClasses}">
+        ${l}
       </button>`,
     )
     .join('')
 
   return `
-    <div class="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="${product.optionLabel}">
-      <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">${product.optionLabel}:</span>
+    <div class="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="${label}">
+      <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">${label}:</span>
       ${pills}
     </div>`
+}
+
+function optionPicker(product) {
+  const selection = selectionOf(product)
+  let html = ''
+  if (product.finish) {
+    html += pickerRow(
+      product.finish.label,
+      'finish',
+      product.finish.choices.map((c) => c.label),
+      selection.finish,
+    )
+  }
+  if (product.options) {
+    html += pickerRow(
+      product.optionLabel,
+      'size',
+      product.options.map((o) => o.label),
+      selection.size,
+    )
+  }
+  return html
 }
 
 function productAction(product) {
@@ -92,7 +113,7 @@ function productAction(product) {
   }
 
   return `
-    <button type="button" data-add-cart data-id="${product.id}" data-option="${optionOf(product)}"
+    <button type="button" data-add-cart data-id="${product.id}" data-option="${keyOf(product)}"
       class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-light-primary px-5 py-2.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container">
       <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
       Agregar al carrito
@@ -101,12 +122,13 @@ function productAction(product) {
 
 function productCard(product) {
   const isQuote = product.price === null
-  const priceLabel = isQuote
-    ? 'Cotizar'
-    : formatPrice(getUnitPrice(product, optionOf(product)))
+  const priceLabel = isQuote ? 'Cotizar' : formatPrice(getUnitPrice(product, keyOf(product)))
   const priceColor = isQuote ? 'text-light-primary' : 'text-light-on-surface'
   const kicker = product.style
     ? `<p class="font-mono text-label-sm uppercase text-light-primary">${styleLabels[product.style] ?? ''}</p>`
+    : ''
+  const tag = product.tag
+    ? `<p class="font-mono text-label-sm text-light-on-surface-variant">${product.tag}</p>`
     : ''
 
   return `
@@ -123,7 +145,7 @@ function productCard(product) {
           <div class="flex items-start justify-between gap-3">
             <div>
               <h3 class="font-title text-title-lg text-light-on-surface">${product.name}</h3>
-              <p class="font-mono text-label-sm text-light-on-surface-variant">${product.tag}</p>
+              ${tag}
             </div>
             <span data-price class="font-mono text-mono-md tabular-nums ${priceColor}">${priceLabel}</span>
           </div>
@@ -140,21 +162,15 @@ export function initCatalog() {
   const filters = document.getElementById('catalog-filters')
   if (!grid || !filters) return
 
-  // Número de piezas en la cabecera de la tienda (si existe)
-  document.querySelectorAll('[data-product-count]').forEach((el) => {
-    el.textContent = String(products.length)
-  })
-
-  // 🔎 NUEVO · elementos del buscador
+  // Buscador (opcional: si no existe en el HTML, la tienda funciona igual)
   const searchForm = document.getElementById('catalog-search-form')
   const searchInput = document.getElementById('catalog-search')
   const searchClear = document.getElementById('catalog-search-clear')
 
-  // Fila de subfiltros (estilo de cuadro), justo encima de la cuadrícula
+  // Fila de subfiltros (estilo de cuadro) y línea de resultados, encima de la cuadrícula
   const styleBar = document.createElement('div')
   grid.insertAdjacentElement('beforebegin', styleBar)
 
-  // 🔎 NUEVO · línea "N resultados para…", justo encima de la cuadrícula
   const resultsInfo = document.createElement('p')
   resultsInfo.setAttribute('aria-live', 'polite')
   grid.insertAdjacentElement('beforebegin', resultsInfo)
@@ -166,9 +182,9 @@ export function initCatalog() {
   let current = 'todos'
   let currentStyle = 'todos'
   let visibleCount = PAGE_SIZE
-  let query = '' // 🔎 NUEVO · texto escrito en el buscador
+  let query = '' // texto escrito en el buscador
 
-  // 🔎 NUEVO · un producto pasa si no hay búsqueda o si coincide con ella
+  // Un producto pasa si no hay búsqueda o si coincide con ella
   const hits = (product) => !query || matchesQuery(product, query)
 
   const inCategory = (id) =>
@@ -177,7 +193,7 @@ export function initCatalog() {
   // Cuántos productos de una categoría coinciden con la búsqueda actual
   const countOf = (id) => inCategory(id).filter(hits).length
 
-  // Chips con contador: "Todos (27)"
+  // Chips de categoría con contador: "Todos (27)"
   filters.innerHTML = categories
     .map(
       (c) => `
@@ -218,7 +234,6 @@ export function initCatalog() {
     filters.querySelectorAll('[data-filter]').forEach((chip) => {
       chip.setAttribute('aria-pressed', String(chip.dataset.filter === current))
     })
-    // 🔎 NUEVO · los contadores de los chips siguen a la búsqueda
     filters.querySelectorAll('[data-count]').forEach((el) => {
       el.textContent = `(${countOf(el.dataset.count)})`
     })
@@ -228,9 +243,9 @@ export function initCatalog() {
     if (styleFilters[current] && currentStyle !== 'todos') {
       all = all.filter((p) => p.style === currentStyle)
     }
-    all = all.filter(hits) // 🔎 NUEVO
+    all = all.filter(hits)
 
-    // 🔎 NUEVO · línea de resultados (textContent: lo escrito nunca se interpreta como HTML)
+    // Línea de resultados (textContent: lo escrito nunca se interpreta como HTML)
     if (query.trim()) {
       resultsInfo.className = 'font-body text-body-sm text-light-on-surface-variant'
       resultsInfo.textContent = `${all.length} ${all.length === 1 ? 'resultado' : 'resultados'} para «${query.trim()}»`
@@ -239,7 +254,7 @@ export function initCatalog() {
       resultsInfo.textContent = ''
     }
 
-    // 🔎 NUEVO · sin resultados
+    // Sin resultados
     if (all.length === 0) {
       grid.innerHTML = `
         <div class="col-span-full flex flex-col items-center gap-3 rounded-lg border border-dashed border-light-outline-variant px-6 py-section text-center">
@@ -293,7 +308,7 @@ export function initCatalog() {
     render()
   }
 
-  // 🔎 NUEVO · borra el texto del buscador (sin dibujar de nuevo)
+  // Borra el texto del buscador (sin volver a dibujar)
   function resetSearch() {
     query = ''
     if (searchInput) searchInput.value = ''
@@ -320,7 +335,7 @@ export function initCatalog() {
     }
   })
 
-  // 🔎 NUEVO · eventos del buscador
+  // Eventos del buscador
   if (searchInput) {
     searchInput.addEventListener('input', () => {
       query = searchInput.value
@@ -349,28 +364,29 @@ export function initCatalog() {
   }
 
   grid.addEventListener('click', (e) => {
-    // 🔎 NUEVO · botón "Buscar en todo el catálogo" (sin resultados)
+    // Botón "Buscar en todo el catálogo" (cuando no hay resultados)
     if (e.target.closest('[data-search-all]')) {
       applyFilter('todos')
       return
     }
 
-    // Elegir talla, medida o tamaño: actualiza solo esa tarjeta (precio y botón)
+    // Elegir opción (Lámina / Con marco) o medida: actualiza solo esa tarjeta
     const pick = e.target.closest('[data-pick]')
     if (!pick) return
 
     const card = pick.closest('[data-product]')
     const product = findProduct(card.dataset.product)
-    const option = pick.dataset.pick
+    const { group } = pick.dataset
 
-    selected[product.id] = option
-    card.querySelectorAll('[data-pick]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.pick === option))
+    selected[product.id] = { ...selectionOf(product), [group]: pick.dataset.pick }
+
+    card.querySelectorAll(`[data-group="${group}"]`).forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn === pick))
     })
-    card.querySelector('[data-price]').textContent = formatPrice(
-      getUnitPrice(product, option),
-    )
-    card.querySelector('[data-add-cart]').dataset.option = option
+
+    const key = keyOf(product)
+    card.querySelector('[data-price]').textContent = formatPrice(getUnitPrice(product, key))
+    card.querySelector('[data-add-cart]').dataset.option = key
   })
 
   // Los enlaces del hero y de las colecciones también filtran

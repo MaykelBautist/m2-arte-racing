@@ -1,7 +1,7 @@
 import { config } from '../data/config.js'
-import { findProduct, formatPrice, getUnitPrice } from './productUtils.js'
+import { describeOption, findProduct, formatPrice, getUnitPrice } from './productUtils.js'
 
-const STORAGE_KEY = 'm2-cart-v2'
+const STORAGE_KEY = 'm2-cart-v3'
 
 const emptyMessage = `
   <p class="py-8 text-center font-body text-body-md text-light-on-surface-variant">
@@ -13,7 +13,7 @@ const successMessage = `
     ¡Pedido registrado! En breve nos pondremos en contacto contigo para coordinar el envío.
   </div>`
 
-// Un producto es "el mismo" si coinciden id y talla/medida/tamaño
+// Un producto es "el mismo" si coinciden id y opción (acabado + medida/talla)
 const isSame = (item, id, option) => item.id === id && item.option === option
 
 // Recupera el carrito guardado, descartando productos que ya no existan
@@ -29,12 +29,11 @@ function loadCart() {
   }
 }
 
-const linePrice = (item) =>
-  getUnitPrice(findProduct(item.id), item.option) * item.qty
+const linePrice = (item) => getUnitPrice(findProduct(item.id), item.option) * item.qty
 
 function cartLine(item) {
   const product = findProduct(item.id)
-  const detail = item.option ? `${product.optionLabel}: ${item.option}` : ''
+  const detail = item.option ? describeOption(product, item.option) : ''
   const ids = `data-id="${item.id}" data-option="${item.option}"`
 
   return `
@@ -138,7 +137,7 @@ export function initCart() {
     if (config.whatsapp) {
       const lines = cart.map((item) => {
         const p = findProduct(item.id)
-        const detail = item.option ? ` (${p.optionLabel}: ${item.option})` : ''
+        const detail = item.option ? ` (${describeOption(p, item.option)})` : ''
         return `• ${item.qty} x ${p.name}${detail} — ${formatPrice(linePrice(item))}`
       })
       const message = `Hola M2 Arte Racing, quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${formatPrice(total())}`
