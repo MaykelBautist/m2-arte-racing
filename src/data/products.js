@@ -5,11 +5,25 @@ export const categories = [
   { id: 'stickers', label: 'Stickers Vinilo' },
 ]
 
+// Subfiltros que aparecen al elegir una categoría (por ahora solo cuadros)
+export const styleFilters = {
+  cuadros: {
+    label: 'Estilo de cuadro',
+    all: 'Todos los cuadros',
+    items: [
+      { id: 'caracteristicas', label: 'Tecnica' },
+      { id: 'clasico', label: 'Clasica' },
+      { id: 'circuito', label: 'Circuitos' },
+    ],
+  },
+}
+
 export const products = [
   // ===== CUADROS: con medidas =====
   {
     id: 'cuadro-STRATOS',
     category: 'cuadros',
+    style: 'caracteristicas', // ← nueva línea
     name: 'Cuadro Lancia Stratos HF V6',
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
@@ -27,6 +41,7 @@ export const products = [
   {
     id: 'cuadro-BMW_M3_E30',
     category: 'cuadros',
+    style: 'caracteristicas', // ← nueva línea
     name: 'Cuadro BMW M3 E30 ',
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
@@ -45,6 +60,7 @@ export const products = [
     id: 'cuadro-GR86-CUP-TOYOTA',
     category: 'cuadros',
     name: 'Cuadro Toyota GR86 Cup ',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -63,6 +79,7 @@ export const products = [
     id: 'cuadro-Toyota_GR',
     category: 'cuadros',
     name: 'Cuadro Toyota GR Yaris',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -80,6 +97,7 @@ export const products = [
     id: 'cuadro-SUBARU_WRC',
     category: 'cuadros',
     name: 'Cuadro SUBARU Impreza WRC ',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -97,6 +115,7 @@ export const products = [
     id: 'cuadro-COBRA_AC',
     category: 'cuadros',
     name: 'Cuadro AC Cobra 427 ',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -115,6 +134,7 @@ export const products = [
     id: 'cuadro-toyota-gr-yaris',
     category: 'cuadros',
     name: 'Cuadro Toyota GR Yaris WRC ',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -132,6 +152,7 @@ export const products = [
     id: 'cuadro-BMW-M4',
     category: 'cuadros',
     name: 'Cuadro BMW M4 ',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -150,6 +171,7 @@ export const products = [
     id: 'cuadro-PORSCHE-911-GT3',
     category: 'cuadros',
     name: 'Cuadro Porsche 911 GT3 ',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -167,6 +189,7 @@ export const products = [
     id: 'cuadro-MAZDA-787B',
     category: 'cuadros',
     name: 'Cuadro Mazda 787B ',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -184,6 +207,7 @@ export const products = [
     id: 'cuadro-PORSCHE-917K',
     category: 'cuadros',
     name: 'Cuadro Porsche 917K ',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
@@ -198,35 +222,131 @@ export const products = [
     alt: 'Cuadro Porsche 917K enmarcado',
   },
   {
-    id: 'cuadro-porsche',
+    id: 'cuadro-Lancer-EVO-IX',
     category: 'cuadros',
-    name: 'Cuadro Porsche 911 GT3',
+    name: 'Cuadro Mitsubishi EVO IX',
+    style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 15 },
-      { label: '40x50', price: 20 },
-      { label: '50x70', price: 25 },
-      { label: '70x100', price: 35 },
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
-    image: '/images/PORSCHE-911.png',
-    alt: 'Cuadro Porsche 911 GT3 enmarcado',
+    image: '/images/lancer-evo.webp',
+    alt: 'Cuadro Mitsubichi Evo IX enmarcado',
+  },
+  {
+    id: 'cuadro-Lancer-EVO-IX',
+    category: 'cuadros',
+    name: 'Cuadro Mitsubishi EVO IX',
+    style: 'caracteristicas', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/lancer-evo.webp',
+    alt: 'Cuadro Mitsubichi Evo IX enmarcado',
+  },
+  
+    {
+    id: 'cuadro-Nissan-gtr35',
+    category: 'cuadros',
+    name: 'Cuadro Nissan GT-R35 ',
+    style: 'caracteristicas', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/nissan-gtr.webp',
+    alt: 'Cuadro Nissan GT-R35 enmarcado',
+  },
+  
+   {
+    id: 'cuadro-shelbygt350',
+    category: 'cuadros',
+    name: 'Cuadro Shelby GT350R ',
+    style: 'caracteristicas', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/shelby gt350.webp',
+    alt: 'Cuadro Shelby GT350R enmarcado',
+  },
+
+    {
+    id: 'cuadro-golf-gtimk2',
+    category: 'cuadros',
+    name: 'Cuadro Golf GTI MK2 ',
+    style: 'caracteristicas', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/GTIMK2.webp',
+    alt: 'Cuadro Golf GTI MK2 enmarcado',
+  },
+
+  {
+    id: 'cuadro-ferrari-horizontal',
+    category: 'cuadros',
+    name: 'Cuadro Ferrari F40',
+    style: 'clasico', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+       { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/f40-ferrari.webp',
+    alt: 'Cuadro Ferrari F40 enmarcado',
   },
   
   {
     id: 'cuadro-M3',
     category: 'cuadros',
     name: 'BMW M3',
+    style: 'clasico', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Fotografía editorial con paspartú libre de ácido.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 15 },
-      { label: '40x50', price: 20 },
-      { label: '50x70', price: 25 },
-      { label: '70x100', price: 35 },
+       { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
     ],
     defaultOption: '40x50',
     image: '/images/BMW-M4.png',
@@ -236,15 +356,15 @@ export const products = [
    {
     id: 'cuadro-R8',
     category: 'cuadros',
-    name: 'Audi R8',
+    style: 'clasico', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Fotografía editorial con paspartú libre de ácido.',
     optionLabel: 'Medida (cm)',
     options: [
-      { label: '30x40', price: 15 },
-      { label: '40x50', price: 20 },
-      { label: '50x70', price: 25 },
-      { label: '70x100', price: 35 },
+       { label: '30x40', price: 19 },
+      { label: '40x50', price: 25 },
+      { label: '50x70', price: 30 },
+      { label: '70x100', price: 45 },
     ],
     defaultOption: '40x50',
     image: '/images/Audi-R8.png',

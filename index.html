@@ -339,30 +339,78 @@
         </div>
       </section>
 
-      <!-- CATÁLOGO (los chips y las tarjetas los dibuja catalog.js) -->
-      <section
-        id="catalogo"
-        class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-6 py-section lg:px-page-margin lg:py-section-lg"
-      >
-        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div class="flex flex-col gap-2">
-            <span class="font-mono text-label-sm text-light-primary">CATÁLOGO SELECTO</span>
-            <h2 class="font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
-              Piezas disponibles
-            </h2>
+      
+    <!-- CATÁLOGO (los chips, el estilo y las tarjetas los dibuja catalog.js) -->
+      <section id="catalogo">
+        <!-- 1) CABECERA: franja gris a todo el ancho -->
+                   <div
+            class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-6 py-section lg:flex-row lg:items-end lg:justify-between lg:px-page-margin"
+          >
+            <div class="flex max-w-2xl flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm text-light-primary">
+                TIENDA OFICIAL · ROPA, VINILO Y CUADROS
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
+                Catálogo M2 Arte Racing
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Polos, hoodies, gorras, stickers en vinilo de corte UV y cuadros
+                enmarcados. Elige tu talla o acabado y agrégalo directo a tu pedido.
+              </p>
+            </div>
+
+            <!-- BUSCADOR (lo controla catalog.js) -->
+            <form id="catalog-search-form" role="search" class="w-full lg:max-w-sm">
+              <label
+                for="catalog-search"
+                class="mb-2 block font-mono text-label-sm uppercase text-light-on-surface-variant"
+              >
+                Buscar en la tienda
+              </label>
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-title-lg text-light-outline"
+                  aria-hidden="true"
+                  >search</span
+                >
+                <input
+                  id="catalog-search"
+                  type="search"
+                  autocomplete="off"
+                  enterkeyhint="search"
+                  placeholder="Ej. Porsche, polo, sticker…"
+                  class="w-full rounded-full border-light-outline-variant bg-light-surface-container-lowest py-3 pr-12 pl-12 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary"
+                />
+                <button
+                  id="catalog-search-clear"
+                  type="button"
+                  aria-label="Borrar búsqueda"
+                  class="invisible absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-light-on-surface-variant transition-colors hover:bg-light-surface-container"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </form>
           </div>
+
+        <!-- 2) FILTROS Y PRODUCTOS -->
+        <div
+          class="mx-auto flex max-w-7xl flex-col gap-gutter-lg px-6 pt-0 pb-section-lg lg:px-page-margin"
+        >
           <div
             id="catalog-filters"
             role="group"
             aria-label="Filtrar catálogo por categoría"
             class="flex flex-wrap items-center gap-2"
           ></div>
-        </div>
 
-        <div
-          id="product-grid"
-          class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3"
-        ></div>
+          <!-- Aquí catalog.js dibuja la fila "ESTILO DE CUADRO" -->
+
+          <div
+            id="product-grid"
+            class="grid grid-cols-1 items-stretch gap-gutter-lg border-t border-light-outline-variant pt-gutter-xl md:grid-cols-2 lg:grid-cols-3"
+          ></div>
+        </div>
       </section>
 
             <!-- PERSONALIZAR -->

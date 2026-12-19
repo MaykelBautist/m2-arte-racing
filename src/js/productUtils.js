@@ -1,6 +1,7 @@
 import { products } from '../data/products.js'
 
-export const formatPrice = (value) => `$${value.toFixed(2)}`
+export const formatPrice = (value) =>
+  new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value)
 
 export const findProduct = (id) => products.find((p) => p.id === id)
 
