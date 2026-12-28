@@ -209,3 +209,50 @@ input[type='search']::-webkit-search-decoration {
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* ===== GALERÍA EN MOVIMIENTO (Trabajos realizados) ===== */
+.gallery-marquee {
+  --gallery-h: 15rem; /* alto de las fotos en móvil */
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .gallery-marquee {
+    --gallery-h: 21.75rem; /* alto de las fotos en escritorio */
+  }
+}
+
+@keyframes gallery-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--gallery-shift, -50%));
+  }
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+  animation: gallery-scroll var(--gallery-duration, 60s) linear infinite;
+  will-change: transform;
+}
+
+/* Pausa al pasar el cursor (y al tocar, en el móvil) */
+.gallery-marquee:hover .gallery-track,
+.gallery-marquee:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+
+/* Quien pide "reducir movimiento" en su sistema: sin animación y con scroll manual */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-marquee {
+    overflow-x: auto;
+  }
+  .gallery-track {
+    animation: none;
+  }
+  .gallery-set[data-clone] {
+    display: none;
+  }
+}

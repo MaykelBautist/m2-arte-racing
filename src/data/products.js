@@ -428,6 +428,24 @@ const baseProducts = [
     image: '/images/Nissan-skyline.webp',
     alt: 'Polo Paddock Crema 240g',
   },
+
+  {
+    id: 'polo-mustang',
+    category: 'ropa',
+    name: 'Camiseta Ford Shelby GT500 "Eleanor" -  Blanco',
+    tag: 'ROPA · ALGODÓN 240G',
+    description: 'Corte boxy relajado con Skyline en el pecho.',
+    optionLabel: 'Talla',
+    options: [
+      { label: 'S', price: 22 },
+      { label: 'M', price: 22 },
+      { label: 'L', price: 22 },
+      { label: 'XL', price: 22 },
+    ],
+    defaultOption: 'M',
+    image: '/images/ropa_ford_shelby_gt500.webp',
+    alt: 'Polo Paddock Crema 240g',
+  },
    {
     id: 'polo-subaru-wrc',
     category: 'ropa',

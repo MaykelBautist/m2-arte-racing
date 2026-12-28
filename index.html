@@ -84,6 +84,7 @@
           <a href="#catalogo" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Catálogo</a>
           <a href="#personalizar" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Personalizar</a>
           <a href="#colaboradores" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Colaboradores</a>
+          <a href="#trabajos" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Trabajos</a>
           <a href="#sobre-nosotros" class="font-label text-label-lg text-light-on-surface-variant transition-colors hover:text-light-on-surface">Sobre nosotros</a>
         </nav>
 
@@ -126,6 +127,7 @@
           <a href="#catalogo" class="py-3 font-label text-label-lg text-light-on-surface">Catálogo</a>
           <a href="#personalizar" class="py-3 font-label text-label-lg text-light-on-surface">Personalizar</a>
           <a href="#colaboradores" class="py-3 font-label text-label-lg text-light-on-surface">Colaboradores</a>
+          <a href="#trabajos" class="py-3 font-label text-label-lg text-light-on-surface">Trabajos</a>
           <a href="#sobre-nosotros" class="py-3 font-label text-label-lg text-light-on-surface">Sobre nosotros</a>
         </div>
       </nav>
@@ -476,6 +478,41 @@
             </form>
           </div>
         </div>
+      </section>
+
+            <!-- TRABAJOS REALIZADOS (galería en movimiento: la dibuja gallery.js) -->
+      <section
+        id="trabajos"
+        aria-labelledby="trabajos-titulo"
+        class="overflow-hidden border-y border-light-outline-variant bg-light-surface-container-lowest py-section"
+      >
+        <div
+          class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 md:flex-row md:items-end lg:px-page-margin"
+        >
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-light-primary">
+              TRABAJOS REALIZADOS &amp; ENTREGAS
+            </span>
+            <h2
+              id="trabajos-titulo"
+              class="font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg"
+            >
+              De nuestro taller a tu garaje, tu pared y tu equipo
+            </h2>
+          </div>
+          <p class="max-w-md font-body text-body-md text-light-on-surface-variant">
+            Entregas reales de cuadros enmarcados, indumentaria para clubes y
+            vinilos aplicados en circuito. Pasa el cursor para pausar.
+          </p>
+        </div>
+
+        <!-- Aquí gallery.js dibuja las fotos -->
+        <div
+          id="gallery"
+          role="region"
+          aria-label="Galería de trabajos realizados"
+          class="gallery-marquee mt-gutter-xl"
+        ></div>
       </section>
 
       <!-- COLABORADORES (las tarjetas las dibuja collaborators.js) -->
