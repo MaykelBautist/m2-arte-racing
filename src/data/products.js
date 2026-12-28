@@ -321,6 +321,26 @@ const baseProducts = [
     alt: 'Cuadro Golf GTI MK2 enmarcado',
   },
 
+   {
+    id: 'cuadro-cupra-ibiza-amarillo',
+    category: 'cuadros',
+    name: 'Cuadro CUPRA Seat Ibiza   ',
+    style: 'caracteristicas', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+     { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/cupra-ibiza.webp',
+    alt: 'Cuadro  CUPRA Seat Ibiza  enmarcado',
+  },
+  
+
   {
     id: 'cuadro-ferrari-horizontal',
     category: 'cuadros',
