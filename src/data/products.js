@@ -14,6 +14,7 @@ export const styleFilters = {
     items: [
       { id: 'caracteristicas', label: 'Diseño Técnico' },
       { id: 'clasico', label: 'Estilo Clásico' },
+      { id: 'motos', label: 'Motocicletas' },
       { id: 'circuito', label: 'Trazados Racing' },
     ],
   },
@@ -324,7 +325,7 @@ const baseProducts = [
    {
     id: 'cuadro-cupra-ibiza-amarillo',
     category: 'cuadros',
-    name: 'Cuadro CUPRA Seat Ibiza   ',
+    name: 'Cuadro Cupra Seat Ibiza   ',
     style: 'caracteristicas', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Ilustración clásica en papel museográfico 170g.',
@@ -339,7 +340,115 @@ const baseProducts = [
     image: '/images/cupra-ibiza.webp',
     alt: 'Cuadro  CUPRA Seat Ibiza  enmarcado',
   },
+
+   {
+    id: 'cuadro-i20-wrc-hiunday',
+    category: 'cuadros',
+    name: 'Cuadro Hyundai i20 WRC ',
+    style: 'caracteristicas', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+     { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/i20_performance.webp',
+    alt: 'Cuadro Hyundai i20 WRC enmarcado',
+  },
+
+   {
+    id: 'cuadro-Mustang-boss-429',
+    category: 'cuadros',
+    name: 'Cuadro Mustang Boss 429',
+    style: 'caracteristicas', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+     { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/Mustang_boss_429.webp',
+    alt: 'Cuadro  Mustang Boss 429 enmarcado',
+  },
+
+   // ===== A COTIZAR: lleva al formulario de personalizar para caracteristicas=====
+  {
+    id: 'cuadro-Personalizado-caracteristicas',
+    category: 'cuadros',
+    name: 'Personalizado',
+    style: 'caracteristicas', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Podemos personalizar tu coche, escribenos como te gustaria',
+    price: null,
+    finish: null,
+    image: '/images/personalizado_caracteristicas.webp',
+    alt: 'Cuadro para personalizar tu propio coche enmarcado',
+  },
+
+  {
+    id: 'cuadro-maserati-amarillo',
+    category: 'cuadros',
+    name: 'Cuadro Maserati Ghibli',
+    style: 'clasico', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Ilustración clásica en papel museográfico 170g.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '50x70', // opcional: si lo quitas, queda la primera
+    image: '/images/clasicos/clasico_maserati_amarillo.webp',
+    alt: 'Cuadro Maserati Ghibli enmarcado',
+  },
   
+  {
+    id: 'cuadro-lamborguini-naranja',
+    category: 'cuadros',
+    name: 'Cuadro Lamborguini Miura',
+    style: 'clasico', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Fotografía editorial con paspartú libre de ácido.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '40x50',
+    image: '/images/clasicos/clasico_lamborguini_naranja.webp',
+    alt: 'Cuadro Lamborguini Miura enmarcado',
+  },
+
+   {
+    id: 'cuadro-ferrari-250',
+    category: 'cuadros',
+    name: 'Cuadro Ferrari 250 GTO',
+    style: 'clasico', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Fotografía editorial con paspartú libre de ácido.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '40x50',
+    image: '/images/clasicos/clasico_ferrari_250.webp',
+    alt: 'Cuadro Ferrari 250 GTO enmarcado',
+  },
 
   {
     id: 'cuadro-ferrari-horizontal',
@@ -356,14 +465,14 @@ const baseProducts = [
       { label: '70x100', price: 20 },
     ],
     defaultOption: '50x70', // opcional: si lo quitas, queda la primera
-    image: '/images/f40-ferrari.webp',
+    image: '/images/clasicos/Clasico_f40_blanco.webp',
     alt: 'Cuadro Ferrari F40 enmarcado',
   },
   
   {
     id: 'cuadro-subaru-wrc-clasico',
     category: 'cuadros',
-    name: 'Subaru Impreza WRC',
+    name: ' Cuadro Subaru Impreza WRC',
     style: 'clasico', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Fotografía editorial con paspartú libre de ácido.',
@@ -375,14 +484,14 @@ const baseProducts = [
       { label: '70x100', price: 20 },
     ],
     defaultOption: '40x50',
-    image: '/images/subaru-clasico.webp',
+    image: '/images/clasicos/clasico_subaru_azul.webp',
     alt: 'Cuadro Subaru Impreza WRC enmarcado',
   },
 
    {
     id: 'cuadro-Corvette-c1',
     category: 'cuadros',
-    name: 'Corvette C1',
+    name: 'Cuadro Corvette C1',
     style: 'clasico', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Fotografía editorial con paspartú libre de ácido.',
@@ -394,21 +503,135 @@ const baseProducts = [
       { label: '70x100', price: 20 },
     ],
     defaultOption: '40x50',
-    image: '/images/corvette-c1.webp',
+    image: '/images/clasicos/clasico_corvette_c1.webp',
     alt: 'Cuadro Corvette C1 enmarcado',
   },
     
-  // ===== A COTIZAR: lleva al formulario de personalizar =====
+  // ===== A COTIZAR: lleva al formulario de personalizar para clasicos=====
   {
-    id: 'cuadro-Personalizado',
+    id: 'cuadro-Personalizado-clasicos',
     category: 'cuadros',
     name: 'Personalizado',
+    style: 'clasico', // ← nueva línea
     tag: 'CUADRO · MARCO NEGRO - BLANCO',
     description: 'Podemos personalizar tu coche, escribenos como te gustaria',
     price: null,
-    image: '/images/personalizacion.png',
+    finish: null,
+    image: '/images/clasicos/personalizacion_clasico.webp',
     alt: 'Cuadro Mustang GT enmarcado',
   },
+
+  // ===== Apartado de Motocicletas =====
+
+  {
+    id: 'cuadro-moto-triumph-negro',
+    category: 'cuadros',
+    name: 'Cuadro Triumph Rocket III',
+    style: 'motos', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Fotografía editorial con paspartú libre de ácido.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '40x50',
+    image: '/images/motocicletas/moto_triumph_negro.webp',
+    alt: 'Cuadro Triumph Rocket III enmarcado',
+  },
+
+  {
+    id: 'cuadro-yamaha-amarillo',
+    category: 'cuadros',
+    name: 'Cuadro Yamaha World Champion',
+    style: 'motos', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Fotografía editorial con paspartú libre de ácido.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '40x50',
+    image: '/images/motocicletas/moto_yamaha_amarillo.webp',
+    alt: 'Cuadro Yamaha World Champion enmarcado',
+  },
+
+  {
+    id: 'cuadro-bmw-1000',
+    category: 'cuadros',
+    name: 'Cuadro BMW S 1000 RR',
+    style: 'motos', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Fotografía editorial con paspartú libre de ácido.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '40x50',
+    image: '/images/motocicletas/moto_bmw_1000.webp',
+    alt: 'Cuadro BMW S 1000 RR enmarcado',
+  },
+
+    {
+    id: 'cuadro-ducati-v4',
+    category: 'cuadros',
+    name: 'Cuadro Ducati Panigale V4',
+    style: 'motos', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Fotografía editorial con paspartú libre de ácido.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '40x50',
+    image: '/images/motocicletas/moto_ducati_v4.webp',
+    alt: 'Cuadro Ducati Panigale V4 enmarcado',
+  },
+    
+     {
+    id: 'cuadro-honda-650r',
+    category: 'cuadros',
+    name: 'Cuadro Honda CBR 650R',
+    style: 'motos', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Fotografía editorial con paspartú libre de ácido.',
+    optionLabel: 'Medida (cm)',
+    options: [
+      { label: '30x40', price: 5 },
+      { label: '40x50', price: 7 },
+      { label: '50x70', price: 13 },
+      { label: '70x100', price: 20 },
+    ],
+    defaultOption: '40x50',
+    image: '/images/motocicletas/moto_honda_650r.webp',
+    alt: 'Cuadro Honda CBR 650R enmarcado',
+  },
+    
+  // ===== A COTIZAR: lleva al formulario de personalizar para moto =====
+  {
+    id: 'cuadro-Personalizado-motocicletas',
+    category: 'cuadros',
+    name: 'Personalizado',
+    style: 'motos', // ← nueva línea
+    tag: 'CUADRO · MARCO NEGRO - BLANCO',
+    description: 'Podemos personalizar tu coche, escribenos como te gustaria',
+    price: null,
+    finish: null,
+    image: '/images/motocicletas/personalizacion.webp',
+    alt: 'Cuadro para cotizar motocicleta enmarcado',
+  },
+
 
   // ===== ROPA: con tallas =====
   {
