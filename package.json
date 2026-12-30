@@ -9,16 +9,14 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/devtools": "^0.8.3",
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.0"
-  },
-  "dependencies": {
-    "@tailwindcss/forms": "^0.5.11",
-    "@tailwindcss/vite": "^4.3.5",
-    "tailwindcss": "^4.3.5"
   }
 }
