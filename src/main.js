@@ -6,7 +6,9 @@ import { initCollaborators } from './js/collaborators.js'
 import { initCustomForm } from './js/customForm.js'
 import { initWhatsappButton } from './js/whatsappButton.js'
 import { initGallery } from './js/gallery.js'
+import { initRallyButton } from './js/rallyButton.js';
 
+initRallyButton();
 
 
 initMobileMenu()
